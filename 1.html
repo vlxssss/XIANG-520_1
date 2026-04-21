@@ -1,0 +1,78 @@
+!DOCTYPE html
+html lang=zh-CN
+head
+    meta charset=UTF-8
+    meta name=viewport content=width=device-width, initial-scale=1.0
+    title520 · 響 · 频率title
+    style
+        root {
+            --primary-color #ff2d55;  极具冲击力的红 
+            --bg-color #050505;  纯黑背景 
+        }
+        body, html {
+            margin 0; padding 0; width 100%; height 100%;
+            background var(--bg-color);
+            color white; font-family PingFang SC, Microsoft YaHei, sans-serif;
+            display flex; justify-content center; align-items center;
+            overflow hidden;
+        }
+        #app { text-align center; padding 20px; transition all 0.5s; }
+         装饰背景：淡淡的“響”字 
+        .bg-logo {
+            position fixed; font-size 40vw; color rgba(255,45,85,0.05);
+            z-index -1; font-weight bold; top 50%; left 50%;
+            transform translate(-50%, -50%); user-select none;
+        }
+        .quote-container { min-height 150px; display flex; align-items center; }
+        #quote {
+            font-size 1.5rem; line-height 1.6; font-weight 300;
+            letter-spacing 2px; text-shadow 0 0 10px rgba(255,45,85,0.5);
+            animation fadeIn 1s;
+        }
+        .btn {
+            margin-top 50px; padding 12px 30px;
+            border 1px solid var(--primary-color);
+            background transparent; color var(--primary-color);
+            border-radius 50px; font-size 0.9rem; cursor pointer;
+            box-shadow 0 0 15px rgba(255,45,85,0.2);
+            transition 0.3s;
+        }
+        .btnactive { transform scale(0.95); background var(--primary-color); color white; }
+        @keyframes fadeIn { from { opacity 0; transform translateY(10px); } to { opacity 1; transform translateY(0); } }
+        .footer { position fixed; bottom 30px; font-size 0.7rem; opacity 0.4; letter-spacing 4px; }
+    style
+head
+body
+    div class=bg-logo響div
+    div id=app
+        div class=quote-container
+            div id=quote点击下方，开启 520 专属频率div
+        div
+        button class=btn onclick=nextQuote()下一条语录button
+    div
+    div class=footerXIANG LIVEHOUSE · 2026div
+
+    script
+        const quotes = [
+            在‘响’起的频率里，我听到了你的告白。,
+            今晚不谈理想，只谈‘响’你。,
+            所有的心动，都有迹可‘响’。,
+            你是声波里，最温柔的那一段频率。,
+            在这个充满噪音的世界，你是我的唯一回‘响’。,
+            耳机分你一半，余生‘响’在一起。,
+            爱不需要震耳欲聋，但需要彼此‘响’应。,
+            今夜的浪漫，在‘响’起时准时抵达。
+        ];
+
+        function nextQuote() {
+            const q = document.getElementById('quote');
+            q.style.animation = 'none';
+            setTimeout(() = {
+                const randomIndex = Math.floor(Math.random()  quotes.length);
+                q.innerText = quotes[randomIndex];
+                q.style.animation = 'fadeIn 0.8s';
+            }, 10);
+        }
+    script
+body
+html
